@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solução WLAN Multipredial para Conectividade Municipal - Prefeitura de Ibirité/MG">
+    <meta name="author" content="Reinaldo Rodrigues de Oliveira, DTI - Prefeitura Municipal de Ibirité">
+    <title>WLAN Multipredial | Conectividade Municipal | Ibirité</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #0066CC;
+            --color-secondary: #00D4FF;
+            --color-accent: #FF8C00;
+            --color-success: #00D494;
+            --color-dark: #1F2937;
+            --color-light: #F8F9FA;
+            --color-white: #FFFFFF;
+            --color-gray: #6B7280;
+            --color-border: #E5E7EB;
+            
+            --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'Fira Code', 'Courier New', monospace;
+            
+            --spacing-unit: 1rem;
+            --radius: 12px;
+            --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: var(--font-body);
+        }
+
+        body {
+            background: var(--color-white);
+            color: var(--color-dark);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* Tipografia */
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            font-family: var(--font-display);
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-display);
+        }
+
+        h3 {
+            font-size: clamp(1.125rem, 3vw, 1.75rem);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-family: var(--font-display);
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--color-gray);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+
+        a:hover {
+            color: var(--color-secondary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+        }
+
+        /* Header & Nav */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: 6px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--color-dark);
+            transition: color var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7ff 0%, #f0f9ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1), transparent);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            color: var(--color-dark);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: var(--color-gray);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero-diagram {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            animation: slideUp 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--color-white);
+            border: 3px solid var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.1);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .node:nth-child(1) { animation-delay: 0s; }
+        .node:nth-child(2) { animation-delay: 0.2s; }
+        .node:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: var(--radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #0052A3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--color-light);
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        /* Seções */
+        section {
+            padding: 5rem var(--spacing-unit);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--color-gray);
+            max-width: 600px;
+            margin: 1rem auto 0;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Card */
+        .card {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition);
+        }
+
+        .card:hover {
+            border-color: var(--color-secondary);
+            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card h3 {
+            color: var(--color-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* Seção Objetivos */
+        .objectives {
+            background: var(--color-light);
+        }
+
+        .objective-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .objective-check {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .objective-text h4 {
+            color: var(--color-dark);
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .objective-text p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Arquitetura Técnica */
+        .architecture-section {
+            background: white;
+        }
+
+        .architecture-diagram {
+            background: var(--color-light);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .arch-layer {
+            background: white;
+            border-left: 4px solid var(--color-primary);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            transition: all var(--transition);
+            opacity: 0;
+            animation: slideInLeft 0.6s ease-out forwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .arch-layer:nth-child(1) { animation-delay: 0.1s; border-left-color: var(--color-primary); }
+        .arch-layer:nth-child(2) { animation-delay: 0.3s; border-left-color: var(--color-secondary); }
+        .arch-layer:nth-child(3) { animation-delay: 0.5s; border-left-color: var(--color-accent); }
+        .arch-layer:nth-child(4) { animation-delay: 0.7s; border-left-color: var(--color-success); }
+
+        .arch-layer:hover {
+            background: var(--color-light);
+            transform: translateX(8px);
+        }
+
+        .arch-layer-title {
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .arch-layer-content {
+            font-size: 0.9rem;
+            color: var(--color-gray);
+        }
+
+        /* Features */
+        .features-section {
+            background: var(--color-light);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid var(--color-border);
+            transition: all var(--transition);
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .feature-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            background: white;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--color-primary), var(--color-secondary));
+        }
+
+        .timeline-item {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            text-align: right;
+            padding-right: 52%;
+        }
+
+        .timeline-item:nth-child(even) {
+            text-align: left;
+            padding-left: 52%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--color-primary);
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px var(--color-primary);
+            z-index: 2;
+        }
+
+        .timeline-content {
+            background: var(--color-light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border-left: 3px solid var(--color-primary);
+            transition: all var(--transition);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 3px solid var(--color-secondary);
+        }
+
+        .timeline-content:hover {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.15);
+            transform: scale(1.02);
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--color-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            color: var(--color-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .timeline-description {
+            font-size: 0.9rem;
+            color: var(--color-gray);
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 8px;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                text-align: left;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+
+            .timeline-dot {
+                left: 0;
+                transform: translateX(0);
+            }
+
+            .timeline-content {
+                border-left: 3px solid var(--color-primary);
+                border-right: none;
+            }
+        }
+
+        /* Benefits */
+        .benefits-section {
+            background: linear-gradient(135deg, #f5f7ff 0%, #f0f9ff 100%);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .benefit-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+
+        .benefit-item:hover {
+            border-color: var(--color-secondary);
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-item h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark);
+        }
+
+        .benefit-item p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* Seção Diretrizes */
+        .guidelines-section {
+            background: white;
+        }
+
+        .guidelines-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .guideline-item {
+            background: var(--color-light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--color-primary);
+            transition: all var(--transition);
+        }
+
+        .guideline-item:hover {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.1);
+        }
+
+        .guideline-number {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .guideline-item h4 {
+            color: var(--color-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .guideline-item p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: var(--color-light);
+            padding: 3rem var(--spacing-unit);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-text {
+            color: var(--color-gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--color-light);
+            transition: color var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-secondary);
+        }
+
+        .footer-divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-meta {
+            font-size: 0.85rem;
+            color: var(--color-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            section {
+                padding: 4rem var(--spacing-unit);
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --spacing-unit: 1rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .hero {
+                min-height: 90vh;
+                padding: 2rem 1rem;
+            }
+
+            .hero::before {
+                width: 400px;
+                height: 400px;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-diagram {
+                margin-top: 2rem;
+                gap: 0.5rem;
+            }
+
+            .node {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .benefits-grid,
+            .guidelines-list,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card h3 {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .node {
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+            }
+
+            .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .architecture-diagram {
+                padding: 1rem;
+            }
+
+            .footer-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Scroll Spy Indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+            z-index: 90;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+        }
+
+        .scroll-indicator.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        @media (max-width: 768px) {
+            .scroll-indicator {
+                width: 40px;
+                height: 40px;
+                bottom: 1.5rem;
+                right: 1.5rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Prefers reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                WLAN Ibirité
+            </div>
+            <nav>
+                <a href="#objetivo">Objetivo</a>
+                <a href="#arquitetura">Arquitetura</a>
+                <a href="#beneficios">Benefícios</a>
+                <a href="#timeline">Timeline</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Conectividade Multipredial para Saúde Móvel</h1>
+                <p class="hero-subtitle">
+                    Solução WLAN segmentada, controlada e escalável para tablets dos Agentes de Saúde e Zoonoses
+                </p>
+                <div class="hero-diagram">
+                    <div class="node">📱</div>
+                    <div class="node">📡</div>
+                    <div class="node">🔒</div>
+                </div>
+                <div class="cta-buttons">
+                    <a href="#objetivo" class="btn btn-primary">Explore a Solução</a>
+                    <a href="#timeline" class="btn btn-secondary">Ver Timeline</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objetivos Section -->
+    <section class="objectives" id="objetivo">
+        <div class="container">
+            <div class="section-header">
+                <h2>Por Que Esta Solução?</h2>
+                <p>Os tablets dos agentes precisam de conectividade segura e controlada nas unidades públicas municipais</p>
+            </div>
+
+            <div style="max-width: 700px; margin: 2rem auto;">
+                <div class="objective-item">
+                    <div class="objective-check">✓</div>
+                    <div class="objective-text">
+                        <h4>Mobilidade Operacional</h4>
+                        <p>Agentes circulam entre múltiplas unidades. A solução acompanha essa realidade com conectividade padronizada em todos os prédios.</p>
+                    </div>
+                </div>
+
+                <div class="objective-item">
+                    <div class="objective-check">✓</div>
+                    <div class="objective-text">
+                        <h4>Segurança de Rede</h4>
+                        <p>Tablets operam em rede separada. Não podem acessar equipamentos administrativos, impressoras, servidores ou ativos internos das unidades.</p>
+                    </div>
+                </div>
+
+                <div class="objective-item">
+                    <div class="objective-check">✓</div>
+                    <div class="objective-text">
+                        <h4>Controle de Banda</h4>
+                        <p>Limite de velocidade por dispositivo preserva a internet das unidades para sistemas administrativos, atendimento e serviços online.</p>
+                    </div>
+                </div>
+
+                <div class="objective-item">
+                    <div class="objective-check">✓</div>
+                    <div class="objective-text">
+                        <h4>Sincronização de Dados</h4>
+                        <p>Aplicativos do SUS funcionam offline. Com conectividade, os tablets sincronizam dados automaticamente quando chegam às unidades.</p>
+                    </div>
+                </div>
+
+                <div class="objective-item">
+                    <div class="objective-check">✓</div>
+                    <div class="objective-text">
+                        <h4>Escalabilidade</h4>
+                        <p>A solução funciona em qualquer prédio público da Prefeitura que tenha rede Wi-Fi corporativa, permitindo expansão gradual.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arquitetura Técnica -->
+    <section class="architecture-section" id="arquitetura">
+        <div class="container">
+            <div class="section-header">
+                <h2>Arquitetura Técnica da Solução</h2>
+                <p>Uma camada de conectividade multipredial, em cluster, com segmentação lógica e controle centralizado</p>
+            </div>
+
+            <div class="architecture-diagram">
+                <div class="arch-layer">
+                    <div class="arch-layer-title">📡 WLAN Multipredial</div>
+                    <div class="arch-layer-content">
+                        Infraestrutura de conectividade sem fio que abrange múltiplos prédios públicos municipais. Cada unidade pode ter um ou mais rádios/access points operando de forma integrada.
+                    </div>
+                </div>
+
+                <div class="arch-layer">
+                    <div class="arch-layer-title">🏢 Cluster por Prédio</div>
+                    <div class="arch-layer-content">
+                        Em unidades de maior porte, dois ou mais access points trabalham em conjunto. Melhora cobertura, reduz pontos de sombra e permite roaming com menor perda de conexão.
+                    </div>
+                </div>
+
+                <div class="arch-layer">
+                    <div class="arch-layer-title">🔀 Segmentação de Rede</div>
+                    <div class="arch-layer-content">
+                        Criação de SSID específico para tablets institucionais. Rede logicamente separada da rede administrativa, evitando compartilhamento de recursos internos.
+                    </div>
+                </div>
+
+                <div class="arch-layer">
+                    <div class="arch-layer-title">🔒 Camada de Segurança Lógica</div>
+                    <div class="arch-layer-content">
+                        Regras de isolamento entre tablets e equipamentos internos. Tablets acessam apenas internet e serviços autorizados. Sem acesso a computadores, impressoras, servidores ou ativos internos.
+                    </div>
+                </div>
+
+                <div class="arch-layer">
+                    <div class="arch-layer-title">⚙️ Controle de Banda</div>
+                    <div class="arch-layer-content">
+                        Limite de velocidade por tablet. Evita sobrecarga no link da unidade e preserva conectividade dos demais setores administrativos e operacionais.
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid" style="margin-top: 3rem;">
+                <div class="card">
+                    <span class="card-icon">🎯</span>
+                    <h3>Objetivo Principal</h3>
+                    <p>Garantir conectividade contínua, segura e padronizada aos tablets em diferentes prédios públicos, sem comprometer segurança ou performance das redes existentes.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">🚀</span>
+                    <h3>Operação em Campo</h3>
+                    <p>Tablets com gerenciamento MDM, aplicativos com operação offline e sincronização automática quando conectados. Dados ficam seguros mesmo sem internet.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-icon">📊</span>
+                    <h3>Monitoramento</h3>
+                    <p>Acompanhamento do consumo de banda por unidade, validação de conectividade e métricas de desempenho. Revisão periódica das políticas de segurança.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diretrizes Técnicas -->
+    <section class="guidelines-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Diretrizes Técnicas</h2>
+                <p>Recomendações para implantação correta da solução</p>
+            </div>
+
+            <div class="guidelines-list">
+                <div class="guideline-item">
+                    <div class="guideline-number">1</div>
+                    <h4>SSID Específico</h4>
+                    <p>Criar rede Wi-Fi dedicada aos tablets com nome padronizado em toda a Prefeitura.</p>
+                </div>
+
+                <div class="guideline-item">
+                    <div class="guideline-number">2</div>
+                    <h4>Segmentação Lógica</h4>
+                    <p>Rede dos tablets separada da rede administrativa. VLANs ou redes guest configuradas adequadamente.</p>
+                </div>
+
+                <div class="guideline-item">
+                    <div class="guideline-number">3</div>
+                    <h4>Isolamento de Clientes</h4>
+                    <p>Regras de firewall impedindo comunicação entre tablets e ativos internos.</p>
+                </div>
+
+                <div class="guideline-item">
+                    <div class="guideline-number">4</div>
+                    <h4>Liberação Controlada</h4>
+                    <p>Acesso apenas à internet e serviços autorizados pela Prefeitura.</p>
+                </div>
+
+                <div class="guideline-item">
+                    <div class="guideline-number">5</div>
+                    <h4>Limite de Banda</h4>
+                    <p>QoS configurado com velocidade máxima por dispositivo.</p>
+                </div>
+
+                <div class="guideline-item">
+                    <div class="guideline-number">6</div>
+                    <h4>Monitoramento</h4>
+                    <p>Acompanhamento do consumo de rede por unidade e relatórios periódicos.</p>
+                </div>
+
+                <div class="guideline-item">
+                    <div class="guideline-number">7</div>
+                    <h4>Padronização</h4>
+                    <p>Configurações consistentes em todos os prédios contemplados.</p>
+                </div>
+
+                <div class="guideline-item">
+                    <div class="guideline-number">8</div>
+                    <h4>Validação Técnica</h4>
+                    <p>Testes de estabilidade, segurança e performance antes da liberação definitiva.</p>
+                </div>
+
+                <div class="guideline-item">
+                    <div class="guideline-number">9</div>
+                    <h4>Documentação</h4>
+                    <p>Registro de unidades habilitadas, configurações e políticas aplicadas.</p>
+                </div>
+
+                <div class="guideline-item">
+                    <div class="guideline-number">10</div>
+                    <h4>Revisão Periódica</h4>
+                    <p>Avaliação contínua das políticas de segurança e desempenho da solução.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section class="benefits-section" id="beneficios">
+        <div class="container">
+            <div class="section-header">
+                <h2>Benefícios da Solução</h2>
+                <p>Ganhos técnicos, operacionais e institucionais para a Prefeitura</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🚀</div>
+                    <h3>Maior Mobilidade</h3>
+                    <p>Agentes de Saúde e Zoonoses trabalham com liberdade entre unidades.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">📡</div>
+                    <h3>Padronização</h3>
+                    <p>Conectividade consistente em todos os prédios públicos da Prefeitura.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>Segurança Reforçada</h3>
+                    <p>Isolamento lógico reduz riscos de acesso indevido a equipamentos administrativos.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Zero Impacto</h3>
+                    <p>Controle de banda garante que tablets não comprometam internet das unidades.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">📊</div>
+                    <h3>Sincronização Eficiente</h3>
+                    <p>Dados dos aplicativos SUS sincronizam automaticamente sem interferência.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">📈</div>
+                    <h3>Escalabilidade</h3>
+                    <p>Expansão gradual para novos prédios sem reestruturação da infraestrutura.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">💡</div>
+                    <h3>Otimização</h3>
+                    <p>Aproveitamento máximo da infraestrutura Wi-Fi já existente nos prédios.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon">✅</div>
+                    <h3>Conformidade</h3>
+                    <p>Solução alinhada a boas práticas de segurança de rede e governança municipal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <div class="section-header">
+                <h2>Timeline do Projeto</h2>
+                <p>Fases de implementação e validação da solução</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Junho 2026</div>
+                        <div class="timeline-title">Fase de Testes Técnicos</div>
+                        <div class="timeline-description">Validação de conectividade, segmentação, segurança e controle de banda em diferentes cenários e prédios.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">26 de Junho de 2026</div>
+                        <div class="timeline-title">Oficialização da Solução</div>
+                        <div class="timeline-description">Conclusão dos testes, validação final da estabilidade técnica e segurança. Formalização para implantação em produção.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Pós Junho 2026</div>
+                        <div class="timeline-title">Implantação Gradual</div>
+                        <div class="timeline-description">Habilitação progressiva de unidades públicas. Monitoramento contínuo e ajustes conforme necessário.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Contínuo</div>
+                        <div class="timeline-title">Operação e Otimização</div>
+                        <div class="timeline-description">Revisão periódica das políticas de segurança, desempenho e expansão para novas unidades conforme demanda.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section style="background: var(--color-light); padding: 5rem var(--spacing-unit); text-align: center;">
+        <div class="container">
+            <h2>Pronto para Implementar?</h2>
+            <p style="max-width: 600px; margin: 1rem auto 2rem; font-size: 1.1rem;">
+                Esta solução está em fase de testes técnicos. Acompanhe o desenvolvimento e acesse a documentação completa no repositório.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://github.com" class="btn btn-primary">Acessar Repositório</a>
+                <a href="https://github.com" class="btn btn-secondary">Documentação Técnica</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">🌐 WLAN Ibirité</div>
+            <p class="footer-text">
+                Solução de Conectividade Multipredial para Tablets dos Agentes de Saúde e Zoonoses
+            </p>
+
+            <div class="footer-links">
+                <a href="#objetivo">Objetivo</a>
+                <a href="#arquitetura">Arquitetura</a>
+                <a href="#beneficios">Benefícios</a>
+                <a href="#timeline">Timeline</a>
+            </div>
+
+            <div class="footer-divider">
+                <div class="footer-meta">
+                    <strong>Diretor de TI:</strong> Reinaldo Rodrigues de Oliveira<br>
+                    <strong>Departamento:</strong> Departamento de Tecnologia da Informação (DTI)<br>
+                    <strong>Prefeitura Municipal de Ibirité/MG</strong><br><br>
+                    © 2026 Prefeitura Municipal de Ibirité. Todos os direitos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-indicator" id="scrollBtn">↑</div>
+
+    <script>
+        // Scroll to Top Functionality
+        const scrollBtn = document.getElementById('scrollBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollBtn.classList.add('visible');
+            } else {
+                scrollBtn.classList.remove('visible');
+            }
+        });
+
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer para animações ao scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos com classe específica
+        document.querySelectorAll('.card, .timeline-item, .benefit-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Analytics - Rastreamento simples de seções visitadas
+        const sections = document.querySelectorAll('section');
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    console.log('Seção visualizada:', entry.target.id || 'hero');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sections.forEach(section => sectionObserver.observe(section));
+    </script>
+</body>
+</html>
